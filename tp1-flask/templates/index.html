@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Mes tâches</h1>
+
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Nouvelle tâche">
+    <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+{% if tasks %}
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task.done %}
+                    <s>{{ task.title }}</s>
+                {% else %}
+                    {{ task.title }}
+                {% endif %}
+
+                {% if not task.done %}
+                    <a href="/done/{{ task.id }}">Terminer</a>
+                {% endif %}
+
+                <a href="/delete/{{ task.id }}" class="delete-task" style="color:red;">Supprimer</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Aucune tâche pour le moment.</p>
+{% endif %}
+{% endblock %}
